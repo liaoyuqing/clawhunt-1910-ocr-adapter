@@ -1,0 +1,11 @@
+name=sample5
+dpi=200
+is_scanned=true
+rotation_deg=1.0
+has_table_rules=true
+text_lines=31
+gt_chars=812
+degrade=stress
+contrast=0.72
+body_font=DejaVuSerif.ttf
+title_font=DejaVuSansMono.ttf
