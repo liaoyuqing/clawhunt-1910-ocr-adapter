@@ -1,0 +1,6 @@
+# Default recogniser: PP-OCR models exported to ONNX, run on ONNXRuntime.
+# The detection, classification and recognition weights ship inside the wheel,
+# so a fresh install never downloads anything at run time.
+-r requirements.txt
+rapidocr-onnxruntime==1.4.4
+onnxruntime>=1.17,<2
