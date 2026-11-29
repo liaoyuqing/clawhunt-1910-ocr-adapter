@@ -1,0 +1,31 @@
+MEMBER SPACE SERVICE MANUAL
+SECTION 1 GENERAL
+This manual describes the standard service flow of a member
+space. It is an invented document used only for OCR testing.
+
+1.1 Scope
+The desk team receives a request, logs it in the work queue and
+assigns an owner within one working day. Every request keeps its
+own record until the visitor confirms the result.
+
+1.2 Opening hours
+The service desk opens at 09:00 and closes at 18:00
+from Monday to Friday. A duty phone stays available during
+public holidays. Requests filed after closing time are queued
+for the next working day.
+
+1.3 Equipment check
+Before each shift the duty officer checks the printer, the
+badge reader and the meeting room screens, then signs the
+check sheet.
+
+TABLE 1 DUTY ROSTER
+SHIFT START END OWNER
+MORNING 09:00 13:00 DESK A
+AFTERNOON 13:00 18:00 DESK B
+NIGHT 18:00 21:00 DUTY PHONE
+
+1.4 Records
+Signed check sheets are kept for two years. The archive
+index lists the sheet number, the shift and the officer
+on duty.
