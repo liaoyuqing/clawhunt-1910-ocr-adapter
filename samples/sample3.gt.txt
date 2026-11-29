@@ -1,0 +1,17 @@
+DUTY LOG EXTRACT
+SHIFT LOG 2024 0417
+This page was photographed at a slight angle to test deskew.
+Each row of the log records one accepted request, written by
+the officer on duty at the time of acceptance.
+
+3.1 Morning shift
+The morning officer accepted two requests before noon and
+closed both of them the same day. The check sheet number
+was written on the log row next to each request.
+
+3.2 Afternoon shift
+The afternoon officer accepted one request that stayed open
+until the evening. The desk lead reviewed it the next
+morning and confirmed the result with the visitor.
+
+Note: codes are sequential and never reused in the same year.
