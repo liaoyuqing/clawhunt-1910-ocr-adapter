@@ -1,0 +1,5 @@
+# Runtime dependencies (CPU only, no GPU, no network at run time)
+pytest>=8.0
+Pillow>=10.0
+numpy>=1.26
+PyMuPDF>=1.24
