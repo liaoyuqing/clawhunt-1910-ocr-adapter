@@ -1,0 +1,12 @@
+﻿sample1: cer=0.0074 cer_raw=0.0304 ref=812 edits=6 lines=29/31 27.4s
+  gt   : MEMBER SPACE SERVICE MANUAL
+  ocr  : MEMBERSPACESERVICEMANUAL
+sample2: cer=0.0013 cer_raw=0.0179 ref=779 edits=1 lines=24/29 24.1s
+  gt   : MEMBER SPACE SERVICE MANUAL
+  ocr  : MEMBERSPACESERVICEMANUAL
+sample3: cer=0.0038 cer_raw=0.0188 ref=523 edits=2 lines=14/17 18.7s
+  gt   : DUTY LOG EXTRACT
+  ocr  : DUTYLOGEXTRACT
+overall: cer=0.0043 cer_raw=0.0232 ref=2114 edits=9
+json written to docs\checks\cer-onnx.json
+PASS all samples within 10% CER
