@@ -1,5 +1,12 @@
 # Reference engine named in the order: PaddleOCR on CPU.
-# Weights are NOT bundled by pip; mount them and set KB_OCR_MODEL_DIR.
+# Weights do NOT come from pip; they are committed under
+# kbocr/assets/paddle/{det,rec,cls}, so the default install runs with no network.
+# numpy must stay 1.x: paddlepaddle 2.6 is built against the 1.x C ABI and
+# fails with "module compiled against ABI version 0x1000009" on numpy 2.x.
 -r requirements.txt
+paddlepaddle==2.6.2
 paddleocr==2.7.3
-paddlepaddle==2.6.1
+numpy==1.26.4
+opencv-python==4.10.0.84
+opencv-python-headless==4.10.0.84
+opencv-contrib-python==4.10.0.84
