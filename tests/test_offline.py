@@ -169,3 +169,53 @@ def test_import_of_the_package_opens_no_connection(no_network):
 
     importlib.reload(factory_module)
     assert no_network == []
+
+def test_bundled_weights_match_the_recorded_checksums():
+    """The committed weights are the ones PROVENANCE.md records.
+
+    Weights that ship inside a repository are executable input to the runtime,
+    so a silent swap is exactly the change a reviewer cannot see in a normal
+    diff.  Pinning the digests turns that swap into a test failure.
+    """
+
+    import hashlib
+
+    from kbocr.adapters.ocr.backends import BUNDLED_MODELS
+
+    recorded = _provenance_checksums()
+    assert recorded, "PROVENANCE.md must list the digests"
+    on_disk = {
+        path.relative_to(BUNDLED_MODELS).as_posix(): _sha256(path)
+        for path in sorted(BUNDLED_MODELS.rglob("*"))
+        if path.is_file() and path.name != "PROVENANCE.md"
+    }
+    assert set(on_disk) == set(recorded), (
+        f"weights listed and weights present differ: {sorted(set(on_disk) ^ set(recorded))}"
+    )
+    mismatched = {name: (recorded[name], on_disk[name]) for name in recorded if recorded[name] != on_disk[name]}
+    assert mismatched == {}, f"weight files changed: {mismatched}"
+
+
+def _sha256(path) -> str:
+    import hashlib
+
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _provenance_checksums() -> dict[str, str]:
+    from kbocr.adapters.ocr.backends import BUNDLED_MODELS
+
+    text = (BUNDLED_MODELS / "PROVENANCE.md").read_text(encoding="utf-8")
+    found: dict[str, str] = {}
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("|") or line.startswith("`"):
+            continue
+        parts = line.split()
+        if len(parts) == 2 and len(parts[1]) == 64:
+            found[parts[0]] = parts[1]
+    return found
