@@ -97,6 +97,16 @@ def test_threshold_is_read_from_the_environment(monkeypatch):
     assert blocks[0].meta["low_confidence_line_count"] == 1
 
 
+def test_every_line_in_the_block_carries_its_own_flag():
+    """The document detail page highlights individual lines, not whole blocks."""
+
+    blocks = blocks_from_lines(_page([0.95, 0.42, 0.77, 0.30]), settings=OcrSettings())
+    lines = blocks[0].meta["lines"]
+    assert [line["low_confidence"] for line in lines] == [False, True, False, True]
+    assert lines[1]["confidence"] == pytest.approx(0.42)
+    assert lines[3]["confidence"] == pytest.approx(0.30)
+
+
 def test_block_keeps_page_number_and_block_type():
     blocks = blocks_from_lines(_page([0.99]), page_no=7, settings=OcrSettings())
     payload = blocks[0].to_dict()
