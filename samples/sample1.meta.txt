@@ -1,0 +1,7 @@
+name=sample1
+dpi=200
+is_scanned=true
+rotation_deg=0.0
+has_table_rules=true
+text_lines=31
+gt_chars=812
