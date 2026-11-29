@@ -118,10 +118,45 @@ def test_pdf_page_with_a_text_layer_is_not_ocr_ed():
 
     sentence = (
         "This page already carries a text layer, so the ingestion job reads the "
-        "text instead of rasterising the page and running OCR over it."
+        "text instead of rasterising the page and running OCR over it. "
+        "The paragraph is long enough that the character floor is cleared and "
+        "the page is treated as born-digital, not as a scan."
     )
     pdf_bytes = _make_text_pdf(sentence)
     assert needs_ocr_pages(pdf_bytes) == []
+
+
+def test_mixed_page_with_header_text_and_a_full_page_image_needs_ocr():
+    """A scan wrapped in a header line still needs OCR.
+
+    The character floor alone would call this page born-digital: the header
+    clears it.  The coverage rule catches it, because the text occupies a
+    sliver of the page while the picture occupies most of it.
+    """
+
+    pytest.importorskip("pymupdf")
+    from kbocr.pipelines.pdf import PdfScanPolicy, needs_ocr_pages, page_needs_ocr
+
+    art = build_samples()[2].image.convert("RGB")
+    pdf_bytes = _make_pdf_with_header_and_image(art, "Member space service manual - page 4")
+    flagged = needs_ocr_pages(pdf_bytes)
+    assert flagged == [0], "text under 2% of the page over a full-page image is a scan"
+
+    doc = _fitz_open(pdf_bytes)
+    try:
+        relaxed = PdfScanPolicy(image_coverage=1.01, min_chars=1)
+        assert page_needs_ocr(doc.load_page(0), relaxed) is False
+        assert page_needs_ocr(doc.load_page(0)) is True
+    finally:
+        doc.close()
+
+
+def test_page_policy_thresholds_come_from_the_environment():
+    from kbocr.pipelines.pdf import PdfScanPolicy
+
+    assert PdfScanPolicy.from_env({}).min_chars == PdfScanPolicy().min_chars
+    assert PdfScanPolicy.from_env({"KB_OCR_PDF_MIN_CHARS": "5"}).min_chars == 5
+    assert PdfScanPolicy.from_env({"KB_OCR_PDF_IMAGE_COVERAGE": "0.9"}).image_coverage == 0.9
 
 
 def test_ingest_pdf_uses_the_rendered_page_number():
@@ -147,14 +182,50 @@ def _make_pdf(image, *, pages: int = 1) -> bytes:
     return buffer.getvalue()
 
 
-def _make_text_pdf(text: str) -> bytes:
-    """Build a one-page PDF that already has a text layer."""
+def _make_text_pdf(text: str, *, wrap: int = 78) -> bytes:
+    """Build a one-page PDF that already has a real text layer."""
 
     import pymupdf
 
     doc = pymupdf.open()
     page = doc.new_page()
-    page.insert_text((72, 100), text)
+    y = 90.0
+    words = text.split()
+    line = ""
+    for word in words:
+        candidate = (line + " " + word).strip()
+        if len(candidate) > wrap:
+            page.insert_text((72, y), line)
+            y += 16.0
+            line = word
+        else:
+            line = candidate
+    if line:
+        page.insert_text((72, y), line)
     data = doc.tobytes()
     doc.close()
     return data
+
+
+def _make_pdf_with_header_and_image(image, header: str) -> bytes:
+    """A scan plus a one-line text header: the mixed page the policy must catch."""
+
+    import io
+
+    import pymupdf
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((72, 40), header)
+    buffer = io.BytesIO()
+    image.convert("RGB").save(buffer, format="PNG")
+    page.insert_image(pymupdf.Rect(40, 60, 555, 780), stream=buffer.getvalue())
+    data = doc.tobytes()
+    doc.close()
+    return data
+
+
+def _fitz_open(pdf_bytes: bytes):
+    import pymupdf
+
+    return pymupdf.open(stream=pdf_bytes, filetype="pdf")
