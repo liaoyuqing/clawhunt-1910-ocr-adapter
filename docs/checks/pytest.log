@@ -12,5 +12,5 @@ n order to avoid unexpected behavior in the future. Valid fixture loop scopes ar
 age", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-......................................................                   [100%]
-54 passed in 178.79s (0:02:58)
+.......................................................                  [100%]
+55 passed in 191.48s (0:03:11)
