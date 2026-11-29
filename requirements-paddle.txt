@@ -1,0 +1,5 @@
+# Reference engine named in the order: PaddleOCR on CPU.
+# Weights are NOT bundled by pip; mount them and set KB_OCR_MODEL_DIR.
+-r requirements.txt
+paddleocr==2.7.3
+paddlepaddle==2.6.1
