@@ -1,6 +1,7 @@
-# Default recogniser: PP-OCR models exported to ONNX, run on ONNXRuntime.
+# Fallback recogniser: PP-OCR models exported to ONNX, run on ONNXRuntime.
 # The detection, classification and recognition weights ship inside the wheel,
-# so a fresh install never downloads anything at run time.
+# so a fresh install never downloads anything at run time.  Use this when the
+# Paddle runtime cannot be installed (it needs a numpy 1.x interpreter).
 -r requirements.txt
 rapidocr-onnxruntime==1.4.4
 onnxruntime>=1.17,<2
