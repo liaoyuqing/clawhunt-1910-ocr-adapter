@@ -113,6 +113,11 @@ arguments (`line_gap_ratio`, `x_drift`).
 neither is importable. There is no silent fallback to a cloud service: an
 ingestion job that cannot recognise a page must say so.
 
+`kbocr/assets/paddle/PROVENANCE.md` records the upstream model names and a
+SHA-256 for every weight file; `tests/test_offline.py` recomputes them, so a
+swapped binary fails the suite instead of passing quietly. Set
+`KB_OCR_MODEL_DIR` to use your own audited weights instead.
+
 PaddleOCR cannot open model files under a non-ASCII path. When the repository
 is checked out below a path containing such characters, the backend copies the
 weights once to a temporary ASCII directory and loads them from there; the
@@ -127,6 +132,7 @@ original files are never modified.
 | `docs/checks/pytest.log` | the full suite, green |
 | `docs/checks/pytest-offline.log` | the full suite again with every socket blocked |
 | `docs/checks/env.json` | interpreter, library versions, available backends |
+| `kbocr/assets/paddle/PROVENANCE.md` | what the committed weights are and their SHA-256 digests |
 
 ## Samples
 
