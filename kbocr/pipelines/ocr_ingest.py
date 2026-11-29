@@ -59,7 +59,13 @@ def _block_from_paragraph(paragraph: Paragraph, min_conf: float) -> OcrBlock:
                 ),
                 4,
             ),
-            "lines": [line.to_dict() for line in paragraph.lines],
+            "lines": [
+                {
+                    **line.to_dict(),
+                    "low_confidence": line.is_low_confidence(min_conf),
+                }
+                for line in paragraph.lines
+            ],
         },
     )
 
