@@ -1,0 +1,22 @@
+﻿adapter  : local (backend=auto)
+samples  : samples/
+threshold: 10% character error rate
+
+sample1: cer=0.0000 cer_raw=0.0142 ref=812 edits=0 lines=26/26 9.7s
+  gt   : MEMBER SPACE SERVICE MANUAL
+  ocr  : MEMBERSPACE SERVICE MANUAL
+sample2: cer=0.0013 cer_raw=0.0137 ref=779 edits=1 lines=24/24 5.3s
+  gt   : MEMBER SPACE SERVICE MANUAL
+  ocr  : MEMBERSPACESERVICE MANUAL
+sample3: cer=0.0000 cer_raw=0.0141 ref=523 edits=0 lines=14/14 4.6s
+  gt   : DUTY LOG EXTRACT
+  ocr  : DUTYLOG EXTRACT
+sample4: cer=0.0013 cer_raw=0.0168 ref=779 edits=1 lines=24/24 5.7s
+  gt   : MEMBER SPACE SERVICE MANUAL
+  ocr  : MEMBER SPACE SERVICEMANUAL
+sample5: cer=0.0468 cer_raw=0.0516 ref=812 edits=38 lines=26/26 5.7s
+  gt   : MEMBER SPACE SERVICE MANUAL
+  ocr  : MEMBER SPACE SERVICE MANUAL
+overall: cer=0.0108 cer_raw=0.0229 ref=3705 edits=40
+json written to docs\checks\cer-paddle.json
+PASS all samples within 10% CER
