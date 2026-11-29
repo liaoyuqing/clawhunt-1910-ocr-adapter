@@ -1,16 +1,75 @@
-﻿python : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning:
- The configuration option "asyncio_default_fixture_loop_scope" is unset.
-At line:1 char:313
-+ ... XITCODE); $env:KB_OCR_OFFLINE_SCAN='1'; python -m pytest 2>&1 | Out-F ...
-+                                             ~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (C:\Users\Admini...cope" is unset.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio wil
-l default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly i
-n order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "pack
-age", "session". Set it to "fixture-scope" to keep the current behavior.
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- E:\AI接单\Clawhunt\tools\_tmp\venv-paddle\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\AI接单\Clawhunt\delivery\work\1910
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 64 items
 
-  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-.......................................................                  [100%]
-55 passed in 172.44s (0:02:52)
+tests/test_cer.py::test_samples_are_committed_files_with_transcripts PASSED [  1%]
+tests/test_cer.py::test_sample_pages_are_scans_with_the_expected_artefacts PASSED [  3%]
+tests/test_cer.py::test_committed_pngs_match_a_fresh_render PASSED       [  4%]
+tests/test_cer.py::test_committed_transcripts_match_the_rendered_lines PASSED [  6%]
+tests/test_cer.py::test_samples_carry_scan_artefacts_not_clean_renders PASSED [  7%]
+tests/test_cer.py::test_cer_rises_with_the_damage_on_the_same_content PASSED [  9%]
+tests/test_cer.py::test_levenshtein_matches_known_examples PASSED        [ 10%]
+tests/test_cer.py::test_cer_ignores_whitespace_differences_but_reports_them PASSED [ 12%]
+tests/test_cer.py::test_two_edits_in_ten_characters_is_twenty_percent PASSED [ 14%]
+tests/test_cer.py::test_perfect_transcription_has_zero_cer PASSED        [ 15%]
+tests/test_cer.py::test_aggregate_is_a_micro_average PASSED              [ 17%]
+tests/test_cer.py::test_committed_samples_stay_within_the_ten_percent_budget PASSED [ 18%]
+tests/test_factory.py::test_local_provider_builds_the_local_adapter PASSED [ 20%]
+tests/test_factory.py::test_cloud_provider_builds_the_cloud_adapter PASSED [ 21%]
+tests/test_factory.py::test_provider_switch_changes_the_class_not_just_a_flag PASSED [ 23%]
+tests/test_factory.py::test_unset_provider_defaults_to_local PASSED      [ 25%]
+tests/test_factory.py::test_empty_provider_is_treated_as_unset PASSED    [ 26%]
+tests/test_factory.py::test_unknown_provider_raises_and_lists_the_allowed_values PASSED [ 28%]
+tests/test_factory.py::test_provider_name_is_case_insensitive PASSED     [ 29%]
+tests/test_factory.py::test_provider_list_is_stable PASSED               [ 31%]
+tests/test_factory.py::test_already_built_adapter_keeps_its_provider_after_env_switch PASSED [ 32%]
+tests/test_factory.py::test_cloud_adapter_fails_fast_instead_of_hanging PASSED [ 34%]
+tests/test_factory.py::test_cloud_adapter_reports_configured_endpoint_when_it_cannot_run PASSED [ 35%]
+tests/test_factory.py::test_settings_are_validated_eagerly PASSED        [ 37%]
+tests/test_low_conf.py::test_three_low_and_five_normal_lines_flag_exactly_three PASSED [ 39%]
+tests/test_low_conf.py::test_threshold_from_config_changes_the_flag_count PASSED [ 40%]
+tests/test_low_conf.py::test_all_confident_page_is_not_flagged PASSED    [ 42%]
+tests/test_low_conf.py::test_value_exactly_at_the_threshold_is_accepted PASSED [ 43%]
+tests/test_low_conf.py::test_missing_confidence_counts_as_low_confidence PASSED [ 45%]
+tests/test_low_conf.py::test_mixed_block_flags_the_block_but_only_the_bad_lines PASSED [ 46%]
+tests/test_low_conf.py::test_block_flag_is_any_not_mean PASSED           [ 48%]
+tests/test_low_conf.py::test_separate_paragraphs_get_separate_blocks PASSED [ 50%]
+tests/test_low_conf.py::test_threshold_is_read_from_the_environment PASSED [ 51%]
+tests/test_low_conf.py::test_every_line_in_the_block_carries_its_own_flag PASSED [ 53%]
+tests/test_low_conf.py::test_block_keeps_page_number_and_block_type PASSED [ 54%]
+tests/test_offline.py::test_recognition_completes_with_sockets_blocked PASSED [ 56%]
+tests/test_offline.py::test_dns_is_never_resolved_during_recognition PASSED [ 57%]
+tests/test_offline.py::test_blocked_socket_really_blocks PASSED          [ 59%]
+tests/test_offline.py::test_paddle_weights_ship_with_the_package PASSED  [ 60%]
+tests/test_offline.py::test_recognition_reads_nothing_outside_the_repository PASSED [ 62%]
+tests/test_offline.py::test_model_dir_override_is_honoured PASSED        [ 64%]
+tests/test_offline.py::test_missing_model_directory_names_the_path PASSED [ 65%]
+tests/test_offline.py::test_non_ascii_model_path_is_made_loadable PASSED [ 67%]
+tests/test_offline.py::test_no_hardcoded_http_endpoint_in_the_package PASSED [ 68%]
+tests/test_offline.py::test_available_backends_only_lists_importable_engines PASSED [ 70%]
+tests/test_offline.py::test_import_of_the_package_opens_no_connection PASSED [ 71%]
+tests/test_pipeline.py::test_lines_within_the_gap_limit_become_one_paragraph PASSED [ 73%]
+tests/test_pipeline.py::test_large_vertical_gap_starts_a_new_paragraph PASSED [ 75%]
+tests/test_pipeline.py::test_large_left_indent_starts_a_new_paragraph PASSED [ 76%]
+tests/test_pipeline.py::test_paragraph_bbox_encloses_every_line PASSED   [ 78%]
+tests/test_pipeline.py::test_blank_lines_are_ignored PASSED              [ 79%]
+tests/test_pipeline.py::test_ingest_image_passes_bytes_through_and_keeps_the_page PASSED [ 81%]
+tests/test_pipeline.py::test_block_metadata_records_the_lowest_confidence PASSED [ 82%]
+tests/test_pipeline.py::test_sample_page_becomes_several_blocks_with_one_page_number PASSED [ 84%]
+tests/test_pipeline.py::test_pdf_rendering_is_200_dpi_and_only_for_needs_ocr_pages PASSED [ 85%]
+tests/test_pipeline.py::test_pdf_page_with_a_text_layer_is_not_ocr_ed PASSED [ 87%]
+tests/test_pipeline.py::test_mixed_page_with_header_text_and_a_full_page_image_needs_ocr PASSED [ 89%]
+tests/test_pipeline.py::test_page_policy_thresholds_come_from_the_environment PASSED [ 90%]
+tests/test_pipeline.py::test_ingest_pdf_uses_the_rendered_page_number PASSED [ 92%]
+tests/test_protocol.py::test_line_keeps_text_bbox_and_confidence PASSED  [ 93%]
+tests/test_protocol.py::test_bbox_must_have_four_ordered_values PASSED   [ 95%]
+tests/test_protocol.py::test_line_serialises_to_plain_types PASSED       [ 96%]
+tests/test_protocol.py::test_adapters_satisfy_the_protocol PASSED        [ 98%]
+tests/test_protocol.py::test_empty_payload_is_rejected_not_silently_accepted PASSED [100%]
+
+======================= 64 passed in 128.16s (0:02:08) ========================
