@@ -5,3 +5,7 @@ rotation_deg=1.5
 has_table_rules=false
 text_lines=17
 gt_chars=523
+degrade=scan
+contrast=1.0
+body_font=DejaVuSerif.ttf
+title_font=DejaVuSansMono.ttf
