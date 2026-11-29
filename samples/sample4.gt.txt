@@ -1,0 +1,29 @@
+MEMBER SPACE SERVICE MANUAL
+SECTION 2 REQUEST HANDLING
+This page lists the steps a desk officer follows after a
+request is accepted. All examples use invented room and
+ticket numbers.
+
+2.1 Accept the request
+Read the request, confirm the visitor name and record the
+room code. If the request needs a specialist, note the skill
+label and forward it to the pool before the end of the shift.
+
+2.2 Assign an owner
+Pick the officer with the lightest queue. The owner
+confirms the assignment in the queue list; the requester
+sees the owner name and the expected finish time on the
+status page.
+
+2.3 Close the request
+The owner records the result, attaches the check sheet
+number and asks the visitor to confirm. Confirmed requests
+move to the archive after seven days without further
+action.
+
+2.4 Escalation
+If a request is still open after two working days the desk
+lead reviews it, adds a note and calls the visitor the same
+morning.
+
+END OF SECTION TWO
